@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DRY RUN, Lawrence Yamoah</title>
+<meta name="claude:search" content="Case study for DRY RUN, opening titles for an invented heist film. Shows the film with sound, its object-to-object transitions, and sliders from grey clay renders to finished shots.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="DRY RUN, an opening title sequence for a fictional heist film, by Lawrence Yamoah.">
+<meta property="og:title" content="DRY RUN, a title sequence">
+<meta property="og:image" content="https://kyei.digital/i/dry-run.jpg">
+<link rel="icon" href="i/icon.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="case dr">
+<nav class="nav" aria-label="Main">
+  <a href="index.html">Lawrence Yamoah</a>
+  <ul><li><a href="runback.html">Next project</a></li><li><a href="index.html#contact">Contact</a></li></ul>
+</nav>
+<main>
+<div class="film"><video src="m/dry-run.mp4" poster="i/dry-run.jpg" controls playsinline preload="metadata" aria-label="DRY RUN, the full title sequence"></video></div>
+
+<section class="lead">
+  <h1>This was not the job. <em>This was the dry run.</em></h1>
+  <p>Opening titles for a fictional heist film. The sequence follows five people planning a bank robbery through the objects they leave behind.</p>
+</section>
+
+<section class="head"><h2>Object-led transitions</h2><p>Each scene leads into the next through an object in frame. The 62-second sequence contains a single hard cut, concealed behind a spinning key.</p></section>
+<div class="two capt stack">
+  <figure><video src="m/dr-lens.mp4" poster="i/dr-lens.jpg" muted loop playsinline preload="none"></video><figcaption>Sunglasses to soap</figcaption></figure>
+  <figure><video src="m/dr-key.mp4" poster="i/dr-key.jpg" muted loop playsinline preload="none"></video><figcaption>Key to floor plan</figcaption></figure>
+  <figure><video src="m/dr-dial.mp4" poster="i/dr-dial.jpg" muted loop playsinline preload="none"></video><figcaption>Dial to vault</figcaption></figure>
+  <figure><video src="m/dr-drop.mp4" poster="i/dr-drop.jpg" muted loop playsinline preload="none"></video><figcaption>Raindrop to glass</figcaption></figure>
+</div>
+
+<section class="head"><h2>Integrated credits</h2><p>Credits are positioned within the physical space of each scene, so objects and rain pass in front of them.</p></section>
+<video class="full" src="m/dr-credit.mp4" poster="i/dr-credit.jpg" muted loop playsinline preload="none" aria-label="A credit hanging in front of the vault, behind the lasers"></video>
+
+<section class="head"><h2>Modeling and lighting</h2><p>Environments and props are modeled, lit and rendered in Blender Cycles. Drag to compare the clay render with the finished shot.</p></section>
+<div class="cmp"><img src="i/pair_soap_key_a.jpg" alt="Grey clay render of a key and a bar of soap" loading="lazy"><img src="i/pair_soap_key_b.jpg" alt="The finished shot" loading="lazy"><input type="range" min="0" max="100" value="50" aria-label="Compare clay render and finished shot, key and soap"></div>
+<div class="cmp"><img src="i/pair_fingerprint_a.jpg" alt="Grey clay render of the fingerprint maze" loading="lazy"><img src="i/pair_fingerprint_b.jpg" alt="The finished shot" loading="lazy"><input type="range" min="0" max="100" value="50" aria-label="Compare clay render and finished shot, fingerprint maze"></div>
+<div class="ends"><span>Clay</span><span>Finished shot</span></div>
+
+<section class="head"><h2>Camera design</h2><p>The fingerprint sequence follows one continuous camera path, descending from above the print into its ridges, where it becomes a maze.</p></section>
+<div class="two">
+  <img src="i/ui-path.jpg" alt="Blender viewport with the camera path dropping into the fingerprint" loading="lazy">
+  <img src="i/ui-vault.jpg" alt="Blender viewport of the vault door and lasers" loading="lazy">
+</div>
+
+<section class="head"><h2>Color and finishing</h2><p>Graded and finished in After Effects, with warm highlights, cool shadows, a red glow around bright areas and film grain.</p></section>
+
+<section class="cred" style="padding-top:20px">
+  <h2>Lawrence Yamoah, 2026</h2>
+  <p>Creative direction<br>Motion design<br>Animation</p>
+  <p>Blender, After Effects<br>Portraits: Midjourney<br>Sounds: 99Sounds, Freesound</p>
+  <p><a href="https://www.behance.net/gallery/260518659/DRY-RUN-Title-Sequence">DRY RUN on Behance</a><br><a href="https://vimeo.com/1258086837">DRY RUN on Vimeo</a></p>
+</section>
+</main>
+<a class="next" href="runback.html"><video src="m/runback-loop.mp4" poster="i/runback-loop.jpg" muted loop playsinline preload="none"></video><span><small>Next project</small><img src="i/runback-mark.png" alt="RUNBACK"></span></a>
+<script src="case.js"></script>
+</body>
+</html>
