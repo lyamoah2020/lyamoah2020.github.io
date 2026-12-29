@@ -11,7 +11,8 @@
   const LAYERS = [
     { kind: 'name' },
     { kind: 'film', video: vid('v-runback'), poster: pic('i/runback-loop.jpg'), mark },
-    { kind: 'film', video: vid('v-dryrun'), poster: pic('i/dry-run-loop.jpg'), text: 'DRY RUN' }
+    { kind: 'film', video: vid('v-dryrun'), poster: pic('i/dry-run-loop.jpg'), text: 'DRY RUN' },
+    { kind: 'film', video: vid('v-firstprint'), poster: pic('i/first-print-loop.jpg'), mark: pic('i/first-print-mark.png'), strip: '#0f0f12' }
   ];
   const nav = pin.querySelector('.nav');
   const bars = [...pin.querySelectorAll('.bar')];
@@ -35,7 +36,26 @@
     const s = Math.max(W / w, H / h) * zoom;
     cx.drawImage(src, (W - w * s) / 2, (H - h * s) / 2, w * s, h * s);
   }
+  // Flat-colour films keep their colours clean: the picture fits above a solid strip that holds the title.
+  function paintStrip(L, zoom) {
+    const v = L.video, src = v.readyState >= 2 && v.videoWidth ? v : L.poster;
+    const w = v.videoWidth || L.poster.naturalWidth, h = v.videoHeight || L.poster.naturalHeight;
+    const tw = Math.max(W * .3, Math.min(W - P * 2, 250)), th = L.mark.naturalWidth ? tw * L.mark.naturalHeight / L.mark.naturalWidth : 0;
+    const low = W < 760 ? 188 : 108, box = H - low - th - 28;
+    cx.fillStyle = L.strip; cx.fillRect(-W, -H, W * 3, H * 3);
+    if (w) {
+      const s = Math.max(W / w, box / h) * zoom;
+      cx.save(); cx.beginPath(); cx.rect(-W, -H, W * 3, H + box); cx.clip();
+      cx.drawImage(src, (W - w * s) / 2, (box - h * s) * .36, w * s, h * s);
+      cx.restore();
+    }
+    const sky = cx.createLinearGradient(0, 0, 0, 90);
+    sky.addColorStop(0, 'rgba(0,0,0,.45)'); sky.addColorStop(1, 'rgba(0,0,0,0)');
+    cx.fillStyle = sky; cx.fillRect(-W, 0, W * 3, 90);
+    if (th) cx.drawImage(L.mark, P, H - low - th, tw, th);
+  }
   function paint(L, zoom) {
+    if (L.strip) return paintStrip(L, zoom);
     if (L.kind === 'name') {
       cx.fillStyle = '#fff'; cx.fillRect(-W, -H, W * 3, H * 3);
       cx.fillStyle = '#0a0a0a'; cx.textBaseline = 'alphabetic';
