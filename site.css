@@ -128,5 +128,6 @@ body{font-size:17px}
 .clips{gap:26px 10px}.clips+.clips{margin-top:26px}.clips figcaption{font-size:15px}
 .row figure,.clips.big figure{flex:0 0 100%}.row figure:nth-child(1){flex:0 0 calc(41.28% - 5px)}.row figure:nth-child(2){flex:0 0 calc(58.72% - 5px)}
 .clips.four figure{flex:0 0 calc(50% - 5px)}
+.clips.ai figure{flex:0 0 100%}.clips.ai figure+figure{flex-basis:62%}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
