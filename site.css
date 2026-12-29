@@ -128,6 +128,15 @@ figcaption{padding:12px 16px 30px 0;font-size:16px}
 .fp .lead em{display:block;font:inherit;color:#ff4b14}
 .fp .line{width:100%}
 
+/* experiments */
+.lab{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+.lab main{flex:1;padding:clamp(120px,20vh,210px) 0 clamp(90px,15vh,170px)}
+.lab h1{font-size:clamp(38px,10.4vw,196px);padding:0 var(--pad)}
+.lab .none{padding:clamp(22px,4vh,40px) var(--pad) 0;font-size:clamp(20px,1.9vw,30px)}
+.lab .clips{margin-top:clamp(50px,9vh,110px);gap:34px 12px}
+.lab .clips figure{flex:var(--r) 1 calc(var(--r)*330px)}
+.lab [hidden]{display:none}
+
 @media(max-width:760px){
 body{font-size:17px}
 .nav{font-size:16px}
@@ -140,6 +149,7 @@ body{font-size:17px}
 .clips{gap:26px 10px}.clips+.clips{margin-top:26px}.clips figcaption{font-size:15px}
 .row figure,.clips.big figure{flex:0 0 100%}.row figure:nth-child(-n+2){flex:0 0 calc(50% - 5px)}
 .clips.five figure{flex:0 0 calc(50% - 5px)}.clips.five figure:first-child{flex-basis:100%}
+.lab .clips figure{flex:0 0 100%}
 .clips.ai figure{flex:0 0 100%}.clips.ai figure+figure{flex-basis:calc(50% - 5px)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
