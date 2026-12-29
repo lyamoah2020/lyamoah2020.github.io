@@ -16,11 +16,10 @@
   const nav = pin.querySelector('.nav');
   const bars = [...pin.querySelectorAll('.bar')];
   const ANG = -13 * Math.PI / 180;
-  let W = 0, H = 0, D = 1, P = 20, at = 0, intro = 0, born = 0, seen = true;
+  let W = 0, H = 0, D = 1, P = 20, at = 0, born = 0, seen = true;
 
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const inOut = t => t < .5 ? 8 * t ** 4 : 1 - ((-2 * t + 2) ** 4) / 2;
-  const out = t => 1 - (1 - t) ** 5;
 
   function size() {
     const r = pin.getBoundingClientRect();
@@ -109,11 +108,10 @@
     const goal = clamp(-stage.getBoundingClientRect().top / (stage.offsetHeight - pin.offsetHeight)) * n;
     at = still.matches ? goal : at + (goal - at) * .16;
     if (Math.abs(goal - at) < .0004) at = goal;
-    intro = still.matches ? 1 : out(clamp((now - born - 500) / 1100));
 
     const i = Math.min(n, Math.floor(at)), f = at - i;
     let t = clamp((f - .16) / .74);
-    if (i === 0) t = Math.max(.16 * intro, clamp(f / .9) * .84 + .16 * intro);
+    if (i === 0) t = clamp(f / .9);
     cx.setTransform(D, 0, 0, D, 0, 0);
     if (t > 0 && i < n) {
       paint(LAYERS[i + 1], 1.14 - .14 * inOut(clamp(t)));
