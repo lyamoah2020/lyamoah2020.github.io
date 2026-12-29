@@ -60,7 +60,12 @@ a:hover{text-decoration-thickness:3px}
 .clips{display:flex;flex-wrap:wrap;gap:12px;padding:0 var(--pad)}
 .clips+.clips{margin-top:34px}
 .clips figure{flex:var(--r) 1 0;overflow:hidden}
-.clips.ai{padding:0;margin-top:26px}
+.clips.ai{padding:0}
+#ai{padding-top:clamp(56px,9vh,100px)}
+.note{display:flex;flex-direction:column}
+.note h2{margin-bottom:10px}
+.note .cap{display:none;font-size:16px;line-height:1.35}
+@media(min-width:761px){.note .cap{display:block;margin-top:14px}.note p:not(.cap){margin-bottom:auto;max-width:34ch}.clips.ai figcaption{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}}
 .clips video{width:100%;aspect-ratio:var(--r);object-fit:cover;background:#0a0a0a}
 .clips video.trim{transform:scale(1.03)}
 .clips button{overflow:hidden;position:relative;display:block;width:100%;margin:0;padding:0;border:0;background:none;font:inherit;color:#fff;cursor:pointer}
