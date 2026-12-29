@@ -11,8 +11,7 @@
   const LAYERS = [
     { kind: 'name' },
     { kind: 'film', video: vid('v-runback'), poster: pic('i/runback-loop.jpg'), mark },
-    { kind: 'film', video: vid('v-dryrun'), poster: pic('i/dry-run-loop.jpg'), text: 'DRY RUN' },
-    { kind: 'card', text: 'Said' }
+    { kind: 'film', video: vid('v-dryrun'), poster: pic('i/dry-run-loop.jpg'), text: 'DRY RUN' }
   ];
   const nav = pin.querySelector('.nav');
   const bars = [...pin.querySelectorAll('.bar')];
