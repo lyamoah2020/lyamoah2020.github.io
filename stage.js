@@ -16,6 +16,49 @@
   ];
   const nav = pin.querySelector('.nav');
   const bars = [...pin.querySelectorAll('.bar')];
+  let held = 0;
+
+  // The films always move. If a device refuses to play video (an iPhone in Low Power Mode does),
+  // the same six seconds run from still frames in fr/ until a tap lets the video start.
+  const COUNT = 72, FPS = 12;
+  LAYERS.forEach(L => { if (L.video) { L.video.muted = true; L.dir = 'fr/' + L.video.getAttribute('src').replace(/^m\/|-loop\.mp4$/g, '') + '/'; L.last = -1; L.wait = 0; } });
+  function start1(L) {
+    if (!L.video.paused || L.asking) return;
+    L.asking = true;
+    const p = L.video.play();
+    if (p) p.then(() => { L.asking = false; }, e => { if (e.name === 'NotAllowedError') { L.no = true; frames(L); } else L.asking = false; });
+    else L.asking = false;
+  }
+  function frames(L) {
+    if (L.pics) return;
+    L.pics = Array.from({ length: COUNT }, (_, k) => pic(L.dir + String(k + 1).padStart(2, '0') + '.webp'));
+  }
+  // Called each frame for a film on screen: notices a video that says it is playing but is stuck.
+  function watch(L, now) {
+    const v = L.video;
+    if (v.currentTime !== L.last) { L.last = v.currentTime; L.wait = now; L.moving = !v.paused; return; }
+    if (now - L.wait > 1800) { L.moving = false; if (!held) frames(L); }
+  }
+  function source(L) {
+    const v = L.video;
+    if (L.pics && !L.moving) {
+      const k = Math.floor((held || performance.now()) / 1000 * FPS) % COUNT;
+      for (let b = 0; b < COUNT; b++) { const i = L.pics[(k - b + COUNT) % COUNT]; if (i.complete && i.naturalWidth) return i; }
+    }
+    return v.readyState >= 2 && v.videoWidth ? v : L.poster;
+  }
+  const wide = s => s.videoWidth || s.naturalWidth, high = s => s.videoHeight || s.naturalHeight;
+  const nudge = () => LAYERS.forEach(L => { if (L.video) { L.no = false; L.asking = false; } });
+  ['pointerup', 'touchend', 'keydown'].forEach(e => addEventListener(e, nudge, { passive: true }));
+  document.addEventListener('visibilitychange', nudge);
+  if (still.matches) document.querySelectorAll('.bar:not(.dark) .go').forEach(g => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'hold'; b.textContent = 'Pause film'; g.append(b);
+    b.addEventListener('click', () => {
+      held = held ? 0 : performance.now();
+      document.querySelectorAll('.hold').forEach(x => { x.textContent = held ? 'Play film' : 'Pause film'; });
+    });
+  });
   const ANG = -13 * Math.PI / 180;
   let W = 0, H = 0, D = 1, P = 20, at = 0, born = 0, seen = true;
 
@@ -38,8 +81,7 @@
   }
   // Flat-colour films keep their colours clean: the picture fits above a solid strip that holds the title.
   function paintStrip(L, zoom) {
-    const v = L.video, src = v.readyState >= 2 && v.videoWidth ? v : L.poster;
-    const w = v.videoWidth || L.poster.naturalWidth, h = v.videoHeight || L.poster.naturalHeight;
+    const src = source(L), w = wide(src), h = high(src);
     const tw = Math.max(W * .3, Math.min(W - P * 2, 250)), th = L.mark.naturalWidth ? tw * L.mark.naturalHeight / L.mark.naturalWidth : 0;
     const low = W < 760 ? 188 : 108, box = H - low - th - 28;
     cx.fillStyle = L.strip; cx.fillRect(-W, -H, W * 3, H * 3);
@@ -79,10 +121,9 @@
       cx.fillText(L.text, P - s * .05, H - base());
       return;
     }
-    const v = L.video, ready = v.readyState >= 2 && v.videoWidth;
+    const src = source(L);
     cx.fillStyle = '#000'; cx.fillRect(-W, -H, W * 3, H * 3);
-    if (ready) cover(v, v.videoWidth, v.videoHeight, zoom);
-    else if (L.poster.naturalWidth) cover(L.poster, L.poster.naturalWidth, L.poster.naturalHeight, zoom);
+    if (wide(src)) cover(src, wide(src), high(src), zoom);
     const sky = cx.createLinearGradient(0, 0, 0, 110);
     sky.addColorStop(0, 'rgba(0,0,0,.6)'); sky.addColorStop(1, 'rgba(0,0,0,0)');
     cx.fillStyle = sky; cx.fillRect(-W, 0, W * 3, 110);
@@ -142,8 +183,9 @@
     LAYERS.forEach((L, k) => {
       if (!L.video) return;
       const on = k === i || (k === i + 1 && t > 0);
-      if (on && L.video.paused && !still.matches) L.video.play().catch(() => {});
-      if (!on && !L.video.paused) L.video.pause();
+      if (on && !held) { if (!L.no) start1(L); if (!L.on) L.wait = now; watch(L, now); }
+      else if (!L.video.paused) L.video.pause();
+      L.on = on;
     });
     nav.classList.toggle('dark', LAYERS[live].kind !== 'film');
     bars.forEach((b, k) => {
